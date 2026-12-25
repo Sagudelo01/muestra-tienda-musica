@@ -1,0 +1,142 @@
+---
+import Logo from './Logo.astro';
+import { SITE, WHATSAPP_GENERAL } from '../site';
+
+const links = [
+  { href: '#catalogo', label: 'Catálogo' },
+  { href: '#asistente', label: 'Primer instrumento' },
+  { href: '#toca', label: 'Toca aquí' },
+  { href: '#afinador', label: 'Afinador' },
+  { href: '#visitanos', label: 'Visítanos' },
+];
+---
+
+<header
+  data-header
+  class="group/header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 [&.is-scrolled]:border-b [&.is-scrolled]:border-white/8 [&.is-scrolled]:bg-ink/88"
+>
+  <div class="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4 sm:gap-4 sm:h-20 sm:px-8 lg:px-12">
+    <a href="#inicio" class="flex items-center gap-2.5" data-intro="drop" style="--d:.25s" aria-label={`${SITE.name}, ir al inicio`}>
+      <Logo class="size-8 text-bone" />
+      <span class="font-display text-[1.3rem] leading-none tracking-tight whitespace-nowrap sm:text-[1.45rem]">{SITE.name}</span>
+    </a>
+
+    <span
+      class="rounded-full border border-amber/70 bg-ink/75 px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.14em] text-amber uppercase"
+      data-intro="drop"
+      style="--d:.32s"
+      title="Este sitio es una muestra de diseño: la tienda, los precios y los datos son ficticios."
+    >
+      Ejemplo
+    </span>
+
+    <nav aria-label="Principal" class="ml-auto hidden xl:block">
+      <ul class="flex items-center gap-7 text-[0.9rem] text-bone/80">
+        {
+          links.map((l, i) => (
+            <li data-intro="drop" style={`--d:${0.38 + i * 0.05}s`}>
+              <a href={l.href} class="relative py-2 whitespace-nowrap transition-colors hover:text-bone after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-amber after:transition-transform after:duration-500 hover:after:scale-x-100">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 xl:ml-6">
+      <button
+        type="button"
+        data-sound-toggle
+        data-intro="drop"
+        style="--d:.55s"
+        aria-pressed="false"
+        class="group hidden h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-[0.82rem] text-bone/85 transition-colors hover:border-white/35 aria-pressed:border-amber/70 aria-pressed:text-bone sm:flex"
+      >
+        <span class="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+          <i class="sound-bar block h-1 w-[2px] rounded bg-current"></i>
+          <i class="sound-bar block h-2 w-[2px] rounded bg-current"></i>
+          <i class="sound-bar block h-1.5 w-[2px] rounded bg-current"></i>
+          <i class="sound-bar block h-2.5 w-[2px] rounded bg-current"></i>
+        </span>
+        <span class="hidden sm:inline">Sonido</span>
+        <span data-sound-label class="text-bone/55 group-aria-pressed:text-amber">apagado</span>
+      </button>
+
+      <a
+        href={WHATSAPP_GENERAL}
+        target="_blank"
+        rel="noopener"
+        data-intro="drop"
+        style="--d:.6s"
+        class="hidden h-10 items-center gap-2 rounded-full bg-bone px-4 text-[0.85rem] font-semibold text-ink transition-colors hover:bg-amber sm:flex"
+      >
+        <svg viewBox="0 0 24 24" class="size-4" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"></path></svg>
+        WhatsApp
+      </a>
+
+      <button
+        type="button"
+        data-menu-toggle
+        data-intro="drop"
+        style="--d:.5s"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        class="grid size-10 place-items-center rounded-full border border-white/15 xl:hidden"
+      >
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" class="menu-icon size-5" aria-hidden="true">
+          <path d="M4 8h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          <path d="M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil" data-menu hidden class="fixed inset-0 top-16 z-40 overflow-y-auto bg-ink/97 px-6 pt-8 pb-10 sm:top-20 xl:hidden">
+    <ul class="space-y-1">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="block border-b border-white/8 py-4 font-display text-4xl" data-menu-link>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={WHATSAPP_GENERAL} target="_blank" rel="noopener" class="inline-flex h-12 items-center rounded-full bg-bone px-6 font-semibold text-ink">
+        Escribir por WhatsApp
+      </a>
+      <button
+        type="button"
+        data-sound-toggle
+        aria-pressed="false"
+        class="group inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-bone/85 aria-pressed:border-amber/70"
+      >
+        Sonido <span data-sound-label class="text-bone/55 group-aria-pressed:text-amber">apagado</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  [aria-pressed='true'] .sound-bar {
+    animation: eq 0.9s ease-in-out infinite alternate;
+  }
+  [aria-pressed='true'] .sound-bar:nth-child(2) { animation-delay: -0.3s; }
+  [aria-pressed='true'] .sound-bar:nth-child(3) { animation-delay: -0.6s; }
+  [aria-pressed='true'] .sound-bar:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq {
+    from { transform: scaleY(0.4); }
+    to { transform: scaleY(1.4); }
+  }
+  .sound-bar { transform-origin: bottom; }
+  .menu-icon path {
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [aria-expanded='true'] .menu-icon path:first-child { transform: translateY(4px) rotate(45deg); }
+  [aria-expanded='true'] .menu-icon path:last-child { transform: translateY(-4px) rotate(-45deg); }
+</style>

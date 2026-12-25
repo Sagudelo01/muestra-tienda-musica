@@ -1,0 +1,42 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE.name} · ${SITE.tagline} en Pereira (sitio de ejemplo)`,
+  description = 'Sitio de ejemplo de una tienda de instrumentos musicales ficticia en Pereira, Colombia. Precios y datos no reales.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Sin maximum-scale ni user-scalable=no: el zoom debe seguir funcionando. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0c0a08" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-instrument" preload />
+    <!-- Solo se precarga la serif del titular; la sans usa un respaldo métrico mientras llega. -->
+    <Font cssVariable="--font-inter-tight" />
+  </head>
+  <body class="min-h-dvh bg-ink text-bone">
+    <a
+      href="#contenido"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-amber px-4 py-2 text-sm font-semibold text-ink focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

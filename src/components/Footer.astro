@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../site';
+import { CREDITOS } from '../creditos';
+---
+
+<footer id="visitanos" class="border-t border-white/10 bg-coal">
+  <div class="mx-auto max-w-[1600px] px-4 py-14 sm:px-8 lg:px-12">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="flex items-center gap-3">
+        <Logo class="size-9 text-bone" />
+        <div>
+          <p class="font-display text-2xl leading-none">{SITE.name}</p>
+          <p class="mt-1 text-sm text-bone/50">{SITE.tagline} · {SITE.city}</p>
+        </div>
+      </div>
+      <p class="max-w-xl rounded-2xl border border-amber/40 bg-amber/8 p-5 text-sm leading-relaxed text-bone/80">
+        <strong class="font-semibold text-amber">Sitio de ejemplo.</strong>
+        {SITE.name} es una tienda ficticia creada como muestra de diseño. Los precios, horarios y la dirección no son reales,
+        y no se vende ningún producto desde esta página.
+      </p>
+    </div>
+
+    <div class="mt-12 border-t border-white/8 pt-8">
+      <h2 class="text-[0.72rem] tracking-[0.2em] text-bone/50 uppercase">Créditos de imágenes</h2>
+      <ul class="mt-4 space-y-2 text-sm text-bone/60">
+        {
+          CREDITOS.map((c) => (
+            <li>
+              «<a href={c.fuente} class="underline decoration-white/25 underline-offset-4 hover:text-bone" rel="noopener">{c.titulo}</a>»,
+              de {c.autor}, vía Wikimedia Commons. Licencia{' '}
+              <a href={c.licenciaUrl} class="underline decoration-white/25 underline-offset-4 hover:text-bone" rel="noopener license">{c.licencia}</a>. {c.cambios}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,185 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import pasilloAncha from '../assets/fotos/tienda-pasillo-ancha.webp';
+import pasilloAlta from '../assets/fotos/tienda-pasillo-alta.webp';
+import electricas from '../assets/fotos/guitarras-electricas.webp';
+import { SITE } from '../site';
+
+// Dirección de arte: recorte horizontal para pantallas apaisadas y vertical para celulares.
+const anchos = [960, 1440, 1920, 2560, 3200];
+const altos = [540, 800, 1080, 1440, 1800];
+const [anchaAvif, anchaWebp, altaAvif, altaWebp] = await Promise.all([
+  getImage({ src: pasilloAncha, widths: anchos, format: 'avif', quality: 50 }),
+  getImage({ src: pasilloAncha, widths: anchos, format: 'webp', quality: 74 }),
+  getImage({ src: pasilloAlta, widths: altos, format: 'avif', quality: 50 }),
+  getImage({ src: pasilloAlta, widths: altos, format: 'webp', quality: 74 }),
+]);
+const fallback = await getImage({ src: pasilloAncha, width: 1920, format: 'webp', quality: 74 });
+
+const promesas = [
+  { n: '01', t: 'Asesoría sin afán', d: 'Te ayudamos a elegir según tu nivel y tu presupuesto.' },
+  { n: '02', t: 'Luthier en la tienda', d: 'Calibración, cuerdas y ajustes, casi siempre el mismo día.' },
+  { n: '03', t: 'Envíos a toda Colombia', d: 'Empaque reforzado y seguimiento puerta a puerta.' },
+];
+---
+
+<section id="inicio" data-hero class="relative isolate h-[100svh] min-h-[620px] overflow-clip" aria-labelledby="hero-titulo">
+  <!-- Capa 1 · fondo: se mueve más lento que el scroll -->
+  <div data-depth="bg" class="absolute inset-0 -z-10 will-change-transform">
+    <div data-pointer="0.6" class="absolute -inset-[3%]">
+      <picture data-intro-zoom class="block h-full w-full">
+        <source media="(orientation: portrait)" type="image/avif" srcset={altaAvif.srcSet.attribute} sizes="100vw" />
+        <source media="(orientation: portrait)" type="image/webp" srcset={altaWebp.srcSet.attribute} sizes="100vw" />
+        <source type="image/avif" srcset={anchaAvif.srcSet.attribute} sizes="100vw" />
+        <source type="image/webp" srcset={anchaWebp.srcSet.attribute} sizes="100vw" />
+        <img
+          src={fallback.src}
+          width={fallback.attributes.width}
+          height={fallback.attributes.height}
+          alt="Interior de una tienda de instrumentos al atardecer: guitarras, mandolinas y laúdes colgados, un teclado y amplificadores a lo largo de un pasillo alfombrado."
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          class="h-full w-full object-cover object-[50%_45%]"
+        />
+      </picture>
+    </div>
+  </div>
+
+  <!-- Velos de lectura y atmósfera -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_85%_at_70%_35%,transparent_0%,rgb(12_10_8/0.35)_55%,rgb(12_10_8/0.9)_100%)]"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-transparent sm:via-ink/25"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/80 via-ink/25 to-transparent md:block"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-ink/75 to-transparent"></div>
+  <div class="grain absolute inset-0 -z-10"></div>
+  <div data-depth="shade" class="pointer-events-none absolute inset-0 z-10 bg-ink opacity-0"></div>
+  <div data-intro="veil" class="pointer-events-none absolute inset-0 z-20 bg-ink opacity-0"></div>
+
+  <!-- Coordenadas verticales -->
+  <p
+    data-intro="appear"
+    style="--d:1.1s"
+    data-depth="side"
+    class="absolute top-1/2 right-6 hidden -translate-y-1/2 text-[0.7rem] tracking-[0.3em] text-bone/45 uppercase [writing-mode:vertical-rl] xl:block"
+  >
+    {SITE.coords} — {SITE.city}
+  </p>
+
+  <div class="relative mx-auto flex h-full max-w-[1600px] flex-col px-4 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-24 lg:px-12">
+    <!-- Capa 3 · tarjeta flotante: la más cercana, se mueve más rápido -->
+    <figure
+      data-depth="card"
+      data-intro="card"
+      style="--d:.75s"
+      class="absolute top-[clamp(6.5rem,17svh,10rem)] right-12 hidden w-[min(19rem,34svh)] will-change-transform lg:block xl:right-20 xl:w-[min(21rem,34svh)]"
+    >
+      <div data-pointer="1.6" class="overflow-clip rounded-[1.4rem] border border-white/10 bg-coal shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+        <Picture
+          src={electricas}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[320, 480, 640, 900]}
+          sizes="(min-width: 1280px) 336px, 304px"
+          quality={70}
+          alt="Hilera de guitarras eléctricas rojas, negras y blancas colgadas en la pared de la tienda."
+          class="aspect-[4/5] h-auto w-full object-cover"
+          loading="eager"
+        />
+        <figcaption class="flex items-start justify-between gap-4 p-5">
+          <span>
+            <span class="block text-[0.68rem] tracking-[0.2em] text-amber uppercase">Prueba libre</span>
+            <span class="mt-1.5 block font-display text-2xl leading-tight">Pared de eléctricas</span>
+            <span class="mt-1 block text-sm text-bone/60">Conecta, sube el volumen y decide con tus oídos.</span>
+          </span>
+        </figcaption>
+      </div>
+    </figure>
+
+    <!-- Capa 2 · texto -->
+    <div data-depth="copy" class="mt-auto will-change-transform lg:pr-[22rem] xl:pr-[25rem]">
+      <p data-intro="fade" style="--d:.2s" class="mb-5 flex items-center gap-3 text-[0.78rem] font-medium tracking-[0.22em] text-amber uppercase">
+        <span class="h-px w-10 bg-amber/70" aria-hidden="true"></span>
+        {SITE.tagline} · Pereira
+      </p>
+
+      <h1 id="hero-titulo" class="hero-title font-display leading-[0.88] tracking-[-0.025em]">
+        <span class="line-mask" data-intro="line"><span class="inline-block" style="--d:.25s">Donde la niebla</span></span>
+        <span class="line-mask" data-intro="line"><span class="inline-block" style="--d:.37s">se vuelve <em class="text-amber">música.</em></span></span>
+      </h1>
+
+      <p data-intro="fade" style="--d:.45s" class="mt-7 max-w-[36rem] text-[1.02rem] leading-relaxed text-bone/80 sm:text-lg">
+        Guitarras, tiples, pianos, baterías y vientos para quien empieza y para quien ya vive de tocar.
+        Pruébalos en la tienda o aquí mismo, en tu pantalla.
+      </p>
+
+      <div data-intro="fade" style="--d:.55s" class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a
+          href="#catalogo"
+          class="group inline-flex h-13 items-center gap-3 rounded-full bg-amber pr-2 pl-6 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-bone"
+        >
+          Explorar el catálogo
+          <span class="grid size-9 place-items-center rounded-full bg-ink/90 text-amber transition-transform duration-500 ease-expo group-hover:translate-x-1">
+            <svg viewBox="0 0 24 24" class="size-4" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </a>
+        <a href="#asistente" class="inline-flex items-center gap-2 border-b border-bone/30 pb-1 text-[0.95rem] text-bone/90 transition-colors hover:border-amber hover:text-bone">
+          ¿Cuál es mi primer instrumento?
+        </a>
+      </div>
+    </div>
+
+    <div class="promesas mt-10 items-end justify-between gap-8 border-t border-white/10 pt-6">
+      <ul class="grid flex-1 grid-cols-3 gap-8">
+        {
+          promesas.map((p, i) => (
+            <li data-intro="fade" style={`--d:${0.8 + i * 0.08}s`} class="max-w-[18rem]">
+              <span class="text-[0.7rem] tracking-[0.2em] text-amber/80">{p.n}</span>
+              <p class="mt-1 font-medium text-bone">{p.t}</p>
+              <p class="mt-1 text-sm leading-snug text-bone/55">{p.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#recorrido" data-intro="appear" style="--d:1.2s" class="group flex shrink-0 items-center gap-3 text-[0.72rem] tracking-[0.25em] text-bone/60 uppercase hover:text-bone">
+        Desliza
+        <span class="relative block h-12 w-px overflow-clip bg-white/15" aria-hidden="true">
+          <span class="scroll-dot absolute inset-x-0 top-0 h-4 bg-amber"></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-title {
+    font-size: clamp(2.75rem, 14vw, 7.5rem);
+  }
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(4.5rem, min(calc((min(100vw, 1600px) - 28rem) / 5.9), 16svh), 10rem);
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-title {
+      font-size: clamp(4.5rem, min(calc((min(100vw, 1600px) - 31rem) / 5.9), 16svh), 10rem);
+    }
+  }
+  .promesas {
+    display: none;
+  }
+  @media (min-width: 768px) and (min-height: 860px) {
+    .promesas {
+      display: flex;
+    }
+  }
+  .scroll-dot {
+    animation: bajar 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes bajar {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(300%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-dot { animation: none; transform: translateY(100%); }
+  }
+</style>

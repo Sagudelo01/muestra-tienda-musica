@@ -1,0 +1,51 @@
+---
+// Sección puente bajo la portada: sube sobre la foto como una hoja y anticipa las fases B y C.
+const fila1 = ['Guitarras', 'Tiples', 'Pianos', 'Baterías', 'Bajos'];
+const fila2 = ['Violines', 'Ukeleles', 'Vientos', 'Bandolas', 'Percusión'];
+
+const paradas = [
+  { id: 'catalogo', n: '01', t: 'Catálogo con filtros', d: 'Por instrumento, nivel y presupuesto, con ficha y consulta directa por WhatsApp.' },
+  { id: 'asistente', n: '02', t: '¿Cuál es mi primer instrumento?', d: 'Tres preguntas y te recomendamos por dónde empezar.' },
+  { id: 'toca', n: '03', t: 'Batería y piano para tocar', d: 'Con clic, con el dedo o con el teclado. Solo suenan si tú activas el sonido.' },
+  { id: 'afinador', n: '04', t: 'Afinador de guitarra', d: 'Usa tu micrófono en el navegador. No graba ni envía nada.' },
+];
+---
+
+<section id="recorrido" class="relative z-10 -mt-10 rounded-t-[2rem] border-t border-white/10 bg-ink shadow-[0_-30px_60px_-10px_rgb(0_0_0/0.7)] pt-20 pb-24 sm:-mt-16 sm:rounded-t-[3rem] sm:pt-28 lg:pb-32" aria-labelledby="recorrido-titulo">
+  <div class="overflow-clip select-none" aria-hidden="true">
+    <p data-marquee="-1" class="font-display text-[clamp(3.5rem,11vw,11rem)] leading-[0.95] whitespace-nowrap will-change-transform">
+      {fila1.map((w, i) => (<><span class={i % 2 ? 'outline-text' : 'text-bone/90'}>{w}</span><span class="mx-[0.25em] text-amber/70">·</span></>))}
+      {fila1.map((w, i) => (<><span class={i % 2 ? 'outline-text' : 'text-bone/90'}>{w}</span><span class="mx-[0.25em] text-amber/70">·</span></>))}
+    </p>
+    <p data-marquee="1" class="-ml-[30%] font-display text-[clamp(3.5rem,11vw,11rem)] leading-[0.95] whitespace-nowrap italic will-change-transform">
+      {fila2.map((w, i) => (<><span class={i % 2 ? 'text-bone/90' : 'outline-text'}>{w}</span><span class="mx-[0.25em] text-amber/70">·</span></>))}
+      {fila2.map((w, i) => (<><span class={i % 2 ? 'text-bone/90' : 'outline-text'}>{w}</span><span class="mx-[0.25em] text-amber/70">·</span></>))}
+    </p>
+  </div>
+
+  <div class="mx-auto mt-20 max-w-[1600px] px-4 sm:mt-28 sm:px-8 lg:px-12">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <h2 id="recorrido-titulo" data-reveal class="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1] tracking-[-0.02em] text-balance lg:col-span-6">
+        Una tienda para <em class="text-amber">tocar</em>, no solo para mirar.
+      </h2>
+      <p data-reveal class="max-w-xl self-end text-lg leading-relaxed text-bone/70 lg:col-span-5 lg:col-start-8">
+        Así se verá el resto del recorrido. Cada parada llega en la siguiente fase del boceto; por ahora puedes ver hacia dónde vamos.
+      </p>
+    </div>
+
+    <ol class="mt-14 grid gap-px overflow-clip rounded-[1.5rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+      {
+        paradas.map((p) => (
+          <li id={p.id} data-reveal class="group relative flex min-h-[15rem] scroll-mt-24 flex-col bg-ink p-7 transition-colors duration-500 hover:bg-coal">
+            <span class="text-[0.72rem] tracking-[0.2em] text-amber">{p.n}</span>
+            <h3 class="mt-auto font-display text-[1.9rem] leading-[1.05]">{p.t}</h3>
+            <p class="mt-3 text-[0.95rem] leading-snug text-bone/60">{p.d}</p>
+            <span class="mt-5 inline-flex w-fit rounded-full border border-white/12 px-3 py-1 text-[0.7rem] tracking-[0.14em] text-bone/50 uppercase">
+              Próximamente
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
