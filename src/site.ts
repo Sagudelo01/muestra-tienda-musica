@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'Casa de instrumentos',
   city: 'Pereira, Risaralda',
   coords: '4°48′ N · 75°41′ O',
-  whatsapp: '573015256172',
+  whatsapp: '573234215427',
 } as const;
 
 export function whatsappUrl(message: string): string {
