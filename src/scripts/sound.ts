@@ -20,7 +20,14 @@ function ensureContext(): void {
   ctx = new AudioContext({ latencyHint: 'interactive' });
   master = ctx.createGain();
   master.gain.value = 0.7;
-  master.connect(ctx.destination);
+  // Compresor suave: evita saturar cuando suenan muchas notas o golpes a la vez.
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -14;
+  comp.knee.value = 12;
+  comp.ratio.value = 4;
+  comp.attack.value = 0.003;
+  comp.release.value = 0.2;
+  master.connect(comp).connect(ctx.destination);
 }
 
 // Acorde corto y suave (Cmaj9 arpegiado) para confirmar que el sonido quedó activo.
@@ -46,6 +53,10 @@ function confirmChime(): void {
     osc.start(t);
     osc.stop(t + 1.7);
   });
+}
+
+export function onSoundChange(cb: (enabled: boolean) => void): void {
+  document.addEventListener(SOUND_EVENT, (e) => cb((e as CustomEvent<{ enabled: boolean }>).detail.enabled));
 }
 
 export function initSoundToggle(): void {

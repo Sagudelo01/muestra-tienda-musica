@@ -5,6 +5,8 @@ import Hero from '../components/Hero.astro';
 import Recorrido from '../components/Recorrido.astro';
 import Catalogo from '../components/catalogo/Catalogo.astro';
 import Asistente from '../components/Asistente.astro';
+import Toca from '../components/toca/Toca.astro';
+import Afinador from '../components/toca/Afinador.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -15,6 +17,8 @@ import Footer from '../components/Footer.astro';
     <Recorrido />
     <Catalogo />
     <Asistente />
+    <Toca />
+    <Afinador />
   </main>
   <Footer />
 
@@ -23,10 +27,14 @@ import Footer from '../components/Footer.astro';
     import { initSoundToggle } from '../scripts/sound';
     import { initCatalogo } from '../scripts/catalogo';
     import { initAsistente } from '../scripts/asistente';
+    import { initToca } from '../scripts/toca';
+    import { initAfinador } from '../scripts/afinador';
   
     initSoundToggle();
     initMotion();
     initCatalogo();
     initAsistente();
+    initToca();
+    initAfinador();
   </script>
 </Base>

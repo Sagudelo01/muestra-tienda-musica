@@ -1,0 +1,174 @@
+---
+import { CUERDAS } from '../../lib/afinador';
+
+// Marcas del dial: de −50 a +50 cents, repartidas en un arco de 120°.
+const marcas = Array.from({ length: 21 }, (_, i) => {
+  const c = -50 + i * 5;
+  const ang = ((c / 50) * 60 - 90) * (Math.PI / 180);
+  const largo = c % 25 === 0 ? 16 : c % 10 === 0 ? 11 : 7;
+  const r1 = 150;
+  const r2 = r1 - largo;
+  const p = (r: number) => `${(200 + r * Math.cos(ang)).toFixed(1)} ${(190 + r * Math.sin(ang)).toFixed(1)}`;
+  return { d: `M${p(r1)}L${p(r2)}`, c };
+});
+---
+
+<section id="afinador" data-afinador class="relative isolate scroll-mt-16 overflow-clip border-t border-white/8 bg-coal py-24 sm:py-32" aria-labelledby="afinador-titulo">
+  <div class="pointer-events-none absolute -right-40 -bottom-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(233_165_78/0.13),transparent_65%)]" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-[1600px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
+    <div class="lg:col-span-5">
+      <p data-reveal class="mb-5 flex items-center gap-3 text-[0.78rem] font-medium tracking-[0.22em] text-amber uppercase">
+        <span class="h-px w-10 bg-amber/70" aria-hidden="true"></span>Afinador
+      </p>
+      <h2 id="afinador-titulo" data-reveal class="font-display text-[clamp(2.6rem,5.6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-balance">
+        Afina tu guitarra con el <em class="text-amber">micrófono</em>.
+      </h2>
+      <p data-reveal class="mt-6 max-w-md text-lg leading-relaxed text-bone/70">
+        Toca una cuerda al aire cerca del micrófono y la aguja te dice si está grave, aguda o afinada. Afinación estándar: Mi La Re Sol Si Mi.
+      </p>
+      <ul data-reveal class="mt-8 space-y-3 text-bone/75">
+        <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>El audio se analiza en tu dispositivo, en tiempo real.</li>
+        <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>No se graba ni se envía nada a ningún servidor.</li>
+        <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>Tu navegador te pedirá permiso y puedes detenerlo cuando quieras.</li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-7 xl:col-span-6 xl:col-start-7">
+      <div data-reveal class="rounded-[1.75rem] border border-white/10 bg-ink p-5 shadow-[0_40px_100px_-50px_rgb(0_0_0/0.9)] sm:p-9">
+        <div data-estado="inactivo" class="afinador">
+          <div class="relative mx-auto max-w-[26rem]">
+            <svg viewBox="0 0 400 230" class="w-full" aria-hidden="true">
+              <path d="M70 115A150 150 0 0 1 330 115" fill="none" class="dial-arco" />
+              <path d="M184.4 40.8A150 150 0 0 1 215.6 40.8" fill="none" class="dial-zona" />
+              {marcas.map((m) => <path d={m.d} class:list={['dial-marca', m.c === 0 && 'dial-centro']} />)}
+              <text x="58" y="138" class="dial-txt" text-anchor="middle">−50</text>
+              <text x="342" y="138" class="dial-txt" text-anchor="middle">+50</text>
+              <text x="200" y="28" class="dial-txt" text-anchor="middle">0</text>
+              <g data-aguja class="aguja">
+                <path d="M200 190L200 52" class="aguja-linea" />
+                <circle cx="200" cy="52" r="5" class="aguja-punta" />
+              </g>
+              <circle cx="200" cy="190" r="9" class="aguja-eje" />
+            </svg>
+          </div>
+
+          <div class="mt-2 text-center" aria-live="polite" aria-atomic="true">
+            <p class="font-display text-[clamp(3.6rem,10vw,5.5rem)] leading-none">
+              <span data-nota>—</span><sub data-octava class="ml-1 align-baseline text-[0.38em] text-bone/50"></sub>
+            </p>
+            <p class="mt-2 text-sm text-bone/55 tabular-nums"><span data-hz>— Hz</span> · <span data-cents>— cents</span></p>
+            <p data-indicacion class="mt-3 min-h-[1.5em] font-medium text-bone/80">Activa el micrófono para empezar.</p>
+          </div>
+
+          <div class="mt-6" role="group" aria-label="Cuerda a afinar">
+            <div class="grid grid-cols-3 gap-2 sm:grid-cols-7">
+              <button type="button" data-cuerda="auto" aria-pressed="true" class="cuerda col-span-3 sm:col-span-1">Auto</button>
+              {
+                CUERDAS.map((c) => (
+                  <button type="button" data-cuerda={c.numero} aria-pressed="false" class="cuerda">
+                    <span class="block text-[0.62rem] text-bone/60">{c.numero}ª</span>
+                    {c.nombre}
+                    <sub class="text-[0.6rem] text-bone/60">{c.octava}</sub>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button type="button" data-mic class="inline-flex h-12 items-center gap-2.5 rounded-full bg-amber px-5 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-bone">
+              <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a7 7 0 0 0 14 0M12 19v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+              <span data-mic-texto>Activar micrófono</span>
+            </button>
+            <button type="button" data-referencia class="inline-flex h-12 items-center rounded-full border border-white/15 px-5 text-[0.95rem] text-bone/85 transition-colors hover:border-amber disabled:cursor-not-allowed disabled:opacity-40">
+              Escuchar nota de referencia
+            </button>
+          </div>
+          <p data-error role="alert" hidden class="mt-4 rounded-xl border border-ember/50 bg-ember/10 px-4 py-3 text-sm text-bone/85"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .dial-arco {
+    stroke: color-mix(in oklab, var(--color-bone) 14%, transparent);
+    stroke-width: 2;
+  }
+  .dial-zona {
+    stroke: #7fcf8f;
+    stroke-width: 6;
+    stroke-linecap: round;
+    opacity: 0.35;
+    transition: opacity 0.3s;
+  }
+  .dial-marca {
+    stroke: color-mix(in oklab, var(--color-bone) 40%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .dial-centro {
+    stroke: var(--color-amber);
+    stroke-width: 2.5;
+  }
+  .dial-txt {
+    fill: color-mix(in oklab, var(--color-bone) 45%, transparent);
+    font: 500 12px var(--font-sans);
+  }
+  .aguja {
+    transform-origin: 200px 190px;
+    transition: rotate 0.14s linear, opacity 0.3s;
+  }
+  .afinador[data-estado='inactivo'] .aguja,
+  .afinador[data-estado='silencio'] .aguja {
+    opacity: 0.3;
+  }
+  .aguja-linea {
+    stroke: var(--color-bone);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .aguja-punta {
+    fill: var(--color-amber);
+  }
+  .aguja-eje {
+    fill: var(--color-coal);
+    stroke: color-mix(in oklab, var(--color-bone) 50%, transparent);
+    stroke-width: 2;
+  }
+  .afinador[data-estado='afinado'] .dial-zona {
+    opacity: 1;
+  }
+  .afinador[data-estado='afinado'] .aguja-punta {
+    fill: #7fcf8f;
+  }
+  .afinador[data-estado='afinado'] [data-indicacion] {
+    color: #7fcf8f;
+  }
+  .cuerda {
+    min-height: 3rem;
+    border-radius: 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 12%, transparent);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .cuerda:hover {
+    border-color: color-mix(in oklab, var(--color-amber) 55%, transparent);
+  }
+  .cuerda[aria-pressed='true'] {
+    border-color: var(--color-amber);
+    background: color-mix(in oklab, var(--color-amber) 12%, transparent);
+  }
+  .cuerda.detectada {
+    border-color: color-mix(in oklab, var(--color-bone) 50%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aguja {
+      transition: none;
+    }
+  }
+</style>

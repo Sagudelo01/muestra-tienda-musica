@@ -1,0 +1,301 @@
+---
+import Ilustracion from '../catalogo/Ilustracion.astro';
+
+const pads = [
+  { pieza: 'crash', nombre: 'Crash', tecla: 'Q', code: 'KeyQ' },
+  { pieza: 'tomAlto', nombre: 'Tom alto', tecla: 'W', code: 'KeyW' },
+  { pieza: 'tomBajo', nombre: 'Tom bajo', tecla: 'E', code: 'KeyE' },
+  { pieza: 'ride', nombre: 'Ride', tecla: 'R', code: 'KeyR' },
+  { pieza: 'hihat', nombre: 'Hi-hat', tecla: 'A', code: 'KeyA' },
+  { pieza: 'caja', nombre: 'Redoblante', tecla: 'S', code: 'KeyS' },
+  { pieza: 'bombo', nombre: 'Bombo', tecla: 'D', code: 'KeyD' },
+  { pieza: 'tomPiso', nombre: 'Tom de piso', tecla: 'F', code: 'KeyF' },
+];
+---
+
+<section id="toca" data-toca class="relative scroll-mt-16 border-t border-white/8 bg-ink py-24 sm:py-32" aria-labelledby="toca-titulo">
+  <div class="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
+    <header class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p data-reveal class="mb-5 flex items-center gap-3 text-[0.78rem] font-medium tracking-[0.22em] text-amber uppercase">
+          <span class="h-px w-10 bg-amber/70" aria-hidden="true"></span>Toca aquí
+        </p>
+        <h2 id="toca-titulo" data-reveal class="font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.95] tracking-[-0.02em] text-balance">
+          Suena antes de <em class="text-amber">comprar</em>.
+        </h2>
+      </div>
+      <p data-reveal class="text-lg leading-relaxed text-bone/70 lg:col-span-4 lg:col-start-9">
+        Toca la batería y el piano con el mouse, con el dedo o con el teclado de tu computador. El sonido se genera en tu navegador.
+      </p>
+    </header>
+
+    <div data-reveal class="mt-12 overflow-clip rounded-[1.75rem] border border-white/10 bg-coal">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 p-3 sm:p-4">
+        <div role="tablist" aria-label="Instrumento" class="flex gap-1 rounded-full border border-white/10 bg-ink p-1">
+          <button type="button" role="tab" id="tab-bateria" aria-controls="panel-bateria" aria-selected="true" data-tab="bateria" class="pestana">Batería</button>
+          <button type="button" role="tab" id="tab-piano" aria-controls="panel-piano" aria-selected="false" tabindex="-1" data-tab="piano" class="pestana">Piano</button>
+        </div>
+        <div data-sound-gate class="flex flex-wrap items-center gap-3 text-sm text-bone/70">
+          <span class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="size-4 text-amber" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 1.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            El sonido está apagado.
+          </span>
+          <button type="button" data-sound-toggle aria-pressed="false" class="inline-flex h-10 items-center rounded-full bg-amber px-4 font-semibold text-ink transition-colors hover:bg-bone">
+            Activar sonido
+          </button>
+        </div>
+      </div>
+
+      <!-- Batería -->
+      <div role="tabpanel" id="panel-bateria" aria-labelledby="tab-bateria" data-panel="bateria" class="grid gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10 lg:p-10">
+        <div class="flex flex-col gap-4">
+          <div class="plano relative aspect-[16/11] overflow-clip rounded-2xl border border-white/8 lg:aspect-[5/4]">
+            <Ilustracion tipo="bateria" class="kit absolute inset-x-[10%] -top-[6%] h-[108%] w-[80%]" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-ritmo aria-pressed="false" class="group inline-flex h-11 items-center gap-2.5 rounded-full border border-white/15 px-4 text-sm font-medium transition-colors hover:border-amber aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-ink disabled:cursor-not-allowed disabled:opacity-45">
+              <svg viewBox="0 0 24 24" class="size-4 group-aria-pressed:hidden" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"></path></svg>
+              <svg viewBox="0 0 24 24" class="hidden size-4 group-aria-pressed:block" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"></path></svg>
+              <span data-ritmo-texto>Ritmo de cumbia</span>
+            </button>
+            <span class="text-xs tracking-[0.14em] text-bone/65 uppercase">96 BPM · ejemplo</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Pads de batería">
+            {
+              pads.map((p) => (
+                <button type="button" data-pad={p.pieza} data-code={p.code} class="pad" aria-label={`${p.nombre}, tecla ${p.tecla}`}>
+                  <span class="pad-nombre">{p.nombre}</span>
+                  <kbd class="pad-tecla">{p.tecla}</kbd>
+                </button>
+              ))
+            }
+          </div>
+          <p class="mt-4 hidden text-sm text-bone/50 [@media(hover:hover)]:block">
+            Atajos: <kbd class="atajo">Q</kbd> <kbd class="atajo">W</kbd> <kbd class="atajo">E</kbd> <kbd class="atajo">R</kbd> arriba y
+            <kbd class="atajo">A</kbd> <kbd class="atajo">S</kbd> <kbd class="atajo">D</kbd> <kbd class="atajo">F</kbd> abajo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Piano -->
+      <div role="tabpanel" id="panel-piano" aria-labelledby="tab-piano" data-panel="piano" hidden class="p-4 sm:p-6 lg:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2" role="group" aria-label="Octava">
+            <button type="button" data-octava="-1" class="ctl" aria-label="Bajar una octava">−</button>
+            <span data-rango class="min-w-[8.5rem] text-center text-sm text-bone/75 tabular-nums" aria-live="polite"></span>
+            <button type="button" data-octava="1" class="ctl" aria-label="Subir una octava">+</button>
+          </div>
+          <button type="button" data-pedal aria-pressed="false" class="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-sm transition-colors hover:border-amber aria-pressed:border-amber aria-pressed:text-amber">
+            <span class="size-2 rounded-full border border-current" aria-hidden="true"></span>
+            Pedal de resonancia
+          </button>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-white/8 bg-ink p-2 pt-0 sm:p-3 sm:pt-0">
+          <div class="h-2.5 rounded-b-sm bg-[#6b1f22]" aria-hidden="true"></div>
+          <div data-teclado class="teclado" role="group" aria-label="Teclado de piano"></div>
+        </div>
+        <p class="mt-4 hidden text-sm text-bone/50 [@media(hover:hover)]:block">
+          Teclado del computador: fila <kbd class="atajo">A</kbd> a <kbd class="atajo">Ñ</kbd> para las blancas, <kbd class="atajo">W</kbd>
+          <kbd class="atajo">E</kbd> <kbd class="atajo">T</kbd> <kbd class="atajo">Y</kbd> <kbd class="atajo">U</kbd> para las negras;
+          <kbd class="atajo">Z</kbd> y <kbd class="atajo">X</kbd> cambian de octava.
+        </p>
+        <noscript><p class="mt-4 text-sm text-bone/60">El piano necesita JavaScript activado.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .pestana {
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: color-mix(in oklab, var(--color-bone) 70%, transparent);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .pestana[aria-selected='true'] {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .pad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 1;
+    padding: 0.7rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 12%, transparent);
+    background:
+      radial-gradient(120% 90% at 30% 20%, color-mix(in oklab, var(--color-bone) 7%, transparent), transparent 60%),
+      color-mix(in oklab, black 30%, var(--color-coal));
+    text-align: left;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.3s, translate 0.08s;
+  }
+  .pad:hover {
+    border-color: color-mix(in oklab, var(--color-amber) 55%, transparent);
+  }
+  .pad.golpe {
+    translate: 0 2px;
+  }
+  .pad::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px var(--color-amber), 0 0 40px -4px color-mix(in oklab, var(--color-amber) 70%, transparent);
+    background: color-mix(in oklab, var(--color-amber) 14%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pad.golpe::after {
+    animation: pad-golpe 0.45s ease-out;
+  }
+  .pad-nombre {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 2.6vw, 1.45rem);
+    line-height: 1;
+  }
+  .pad-tecla {
+    align-self: flex-end;
+    font: 600 0.7rem var(--font-sans);
+    color: color-mix(in oklab, var(--color-bone) 50%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-bone) 18%, transparent);
+    border-radius: 0.4rem;
+    padding: 0.15rem 0.4rem;
+  }
+  @media (hover: none) {
+    .pad-tecla {
+      display: none;
+    }
+  }
+  @keyframes pad-golpe {
+    from {
+      opacity: 1;
+    }
+  }
+
+  .kit [data-parte] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .kit [data-parte].golpe {
+    animation: kit-golpe 0.4s ease-out;
+  }
+  .kit [data-parte].golpe .cuerpo,
+  .kit [data-parte].golpe .parche,
+  .kit [data-parte].golpe .platillo,
+  .kit [data-parte].golpe circle {
+    stroke: var(--color-amber);
+  }
+  @keyframes kit-golpe {
+    30% {
+      scale: 1.05;
+    }
+  }
+
+  .atajo {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    padding: 0 0.3rem;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 20%, transparent);
+    border-radius: 0.35rem;
+    font: 600 0.72rem var(--font-sans);
+    color: color-mix(in oklab, var(--color-bone) 75%, transparent);
+  }
+
+  .ctl {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 15%, transparent);
+    font-size: 1.2rem;
+    transition: border-color 0.3s;
+  }
+  .ctl:hover:not(:disabled) {
+    border-color: var(--color-amber);
+  }
+  .ctl:disabled {
+    opacity: 0.35;
+  }
+
+  .teclado {
+    position: relative;
+    display: flex;
+    height: clamp(11rem, 26vw, 15rem);
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tecla {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tecla-blanca {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 0.7rem;
+    margin-right: 2px;
+    border-radius: 0 0 0.45rem 0.45rem;
+    background: linear-gradient(180deg, #e9e1d4 0%, #f7f1e6 70%, #ddd3c3 100%);
+    color: #5b5146;
+    font-size: 0.72rem;
+    box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.12);
+    transition: background 0.08s, box-shadow 0.08s;
+  }
+  .tecla-blanca:last-child {
+    margin-right: 0;
+  }
+  .tecla-blanca.activa {
+    background: linear-gradient(180deg, #e7b977 0%, #f2cf98 100%);
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
+  }
+  .tecla-negra {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    height: 62%;
+    border-radius: 0 0 0.35rem 0.35rem;
+    background: linear-gradient(180deg, #1a1612 0%, #2a241e 88%, #3a322a 100%);
+    box-shadow: inset 0 -5px 0 rgb(255 255 255 / 0.06), 0 3px 6px rgb(0 0 0 / 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.45rem;
+    color: rgb(244 237 227 / 0.45);
+    font-size: 0.62rem;
+  }
+  .tecla-negra.activa {
+    background: linear-gradient(180deg, #8a5a22 0%, #b9782f 100%);
+  }
+  .tecla-letra {
+    font-weight: 600;
+    opacity: 0.55;
+  }
+  @media (hover: none) {
+    .tecla-letra {
+      display: none;
+    }
+  }
+  .tecla-nota {
+    font-weight: 600;
+  }
+</style>

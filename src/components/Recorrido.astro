@@ -6,8 +6,8 @@ const fila2 = ['Violines', 'Ukeleles', 'Vientos', 'Bandolas', 'Percusión'];
 const paradas = [
   { href: '#catalogo', n: '01', t: 'Catálogo con filtros', d: 'Por instrumento, nivel y presupuesto, con ficha y consulta directa por WhatsApp.', cta: 'Ver el catálogo' },
   { href: '#asistente', n: '02', t: '¿Cuál es mi primer instrumento?', d: 'Tres preguntas y te recomendamos por dónde empezar.', cta: 'Hacer el test' },
-  { id: 'toca', n: '03', t: 'Batería y piano para tocar', d: 'Con clic, con el dedo o con el teclado. Solo suenan si tú activas el sonido.' },
-  { id: 'afinador', n: '04', t: 'Afinador de guitarra', d: 'Usa tu micrófono en el navegador. No graba ni envía nada.' },
+  { href: '#toca', n: '03', t: 'Batería y piano para tocar', d: 'Con clic, con el dedo o con el teclado. Solo suenan si tú activas el sonido.', cta: 'Tocar ahora' },
+  { href: '#afinador', n: '04', t: 'Afinador de guitarra', d: 'Usa tu micrófono en el navegador. No graba ni envía nada.', cta: 'Abrir el afinador' },
 ];
 ---
 
@@ -29,33 +29,23 @@ const paradas = [
         Una tienda para <em class="text-amber">tocar</em>, no solo para mirar.
       </h2>
       <p data-reveal class="max-w-xl self-end text-lg leading-relaxed text-bone/70 lg:col-span-5 lg:col-start-8">
-        Elige por dónde empezar: explora el catálogo, deja que te recomendemos un instrumento o, muy pronto, toca una batería y un piano desde tu pantalla.
+        Elige por dónde empezar: explora el catálogo, deja que te recomendemos un instrumento, toca una batería y un piano desde tu pantalla o afina tu guitarra.
       </p>
     </div>
 
     <ol class="mt-14 grid gap-px overflow-clip rounded-[1.5rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
       {
         paradas.map((p) => (
-          <li id={p.id} data-reveal class="group relative has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber has-[:focus-visible]:ring-inset flex min-h-[15rem] scroll-mt-24 flex-col bg-ink p-7 transition-colors duration-500 hover:bg-coal">
+          <li data-reveal class="group relative has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber has-[:focus-visible]:ring-inset flex min-h-[15rem] scroll-mt-24 flex-col bg-ink p-7 transition-colors duration-500 hover:bg-coal">
             <span class="text-[0.72rem] tracking-[0.2em] text-amber">{p.n}</span>
             <h3 class="mt-auto font-display text-[1.9rem] leading-[1.05]">
-              {p.href ? (
-                <a href={p.href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{p.t}</a>
-              ) : (
-                p.t
-              )}
+              <a href={p.href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{p.t}</a>
             </h3>
             <p class="mt-3 text-[0.95rem] leading-snug text-bone/60">{p.d}</p>
-            {p.cta ? (
-              <span class="mt-5 inline-flex w-fit items-center gap-2 text-sm font-medium text-amber">
-                {p.cta}
-                <span class="transition-transform duration-500 ease-expo group-hover:translate-x-1" aria-hidden="true">→</span>
-              </span>
-            ) : (
-              <span class="mt-5 inline-flex w-fit rounded-full border border-white/12 px-3 py-1 text-[0.7rem] tracking-[0.14em] text-bone/50 uppercase">
-                Próximamente
-              </span>
-            )}
+            <span class="mt-5 inline-flex w-fit items-center gap-2 text-sm font-medium text-amber">
+              {p.cta}
+              <span class="transition-transform duration-500 ease-expo group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
           </li>
         ))
       }

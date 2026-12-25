@@ -391,19 +391,20 @@ function bateria(): string {
       <path d="M100 366V412L80 448M100 412L120 448M100 412V448"/>
       <path d="M140 414L120 446M260 414L280 446M278 392L270 446M334 392L342 446"/>
     </g>
-    <ellipse class="platillo" cx="128" cy="198" rx="46" ry="7" transform="rotate(-8 128 198)"/>
-    <ellipse class="platillo" cx="302" cy="222" rx="52" ry="8" transform="rotate(6 302 222)"/>
-    <ellipse class="platillo" cx="62" cy="284" rx="34" ry="5"/>
-    <ellipse class="platillo" cx="62" cy="291" rx="34" ry="5"/>
-    <circle class="cuerpo" cx="200" cy="362" r="74"/>
-    <circle class="suave" cx="200" cy="362" r="65"/>
-    <circle class="acc fino" cx="200" cy="362" r="24"/>
-    <path class="acc" d="M188 362H212M200 350V374"/>
-    ${cilindro(306, 330, 36, 11, 62)}
-    ${cilindro(100, 340, 32, 9, 26)}
+    <g data-parte="crash"><ellipse class="platillo" cx="128" cy="198" rx="46" ry="7" transform="rotate(-8 128 198)"/></g>
+    <g data-parte="ride"><ellipse class="platillo" cx="302" cy="222" rx="52" ry="8" transform="rotate(6 302 222)"/></g>
+    <g data-parte="hihat"><ellipse class="platillo" cx="62" cy="284" rx="34" ry="5"/><ellipse class="platillo" cx="62" cy="291" rx="34" ry="5"/></g>
+    <g data-parte="bombo">
+      <circle class="cuerpo" cx="200" cy="362" r="74"/>
+      <circle class="suave" cx="200" cy="362" r="65"/>
+      <circle class="acc fino" cx="200" cy="362" r="24"/>
+      <path class="acc" d="M188 362H212M200 350V374"/>
+    </g>
+    <g data-parte="tomPiso">${cilindro(306, 330, 36, 11, 62)}</g>
+    <g data-parte="caja">${cilindro(100, 340, 32, 9, 26)}</g>
     <path class="suave" d="M200 296V290M184 282L200 290L216 282"/>
-    <g transform="rotate(-10 168 262)">${cilindro(168, 252, 26, 9, 34)}</g>
-    <g transform="rotate(10 232 262)">${cilindro(232, 252, 26, 9, 34)}</g>
+    <g data-parte="tomAlto"><g transform="rotate(-10 168 262)">${cilindro(168, 252, 26, 9, 34)}</g></g>
+    <g data-parte="tomBajo"><g transform="rotate(10 232 262)">${cilindro(232, 252, 26, 9, 34)}</g></g>
     ${cotaH(470, 126, 274, 'BOMBO 22″')}
   `;
 }
