@@ -4,14 +4,22 @@ Muestra de diseño de una tienda de instrumentos musicales **ficticia** en Perei
 
 Stack: Astro, TypeScript, Tailwind CSS 4, GSAP con ScrollTrigger, Lenis y Web Audio.
 
+**Demo:** https://sagudelo01.github.io/muestra-tienda-musica/
+
 ## Uso
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # astro check + build estático en dist/
-npm run preview
+npm run preview   # http://localhost:4321/muestra-tienda-musica/
 ```
+
+## Publicación
+
+Cada push a `main` compila el sitio y lo publica en GitHub Pages con el workflow `.github/workflows/deploy.yml`. La ruta base (`base` en `astro.config.mjs`) coincide con el nombre del repositorio; si cambias el nombre, cámbiala también.
+
+La vista previa al compartir usa `public/og.jpg` (1200 × 630). Va en JPG porque WhatsApp no siempre muestra WebP o AVIF en las vistas previas; es la única imagen del proyecto que no está en esos formatos.
 
 ## Fases
 

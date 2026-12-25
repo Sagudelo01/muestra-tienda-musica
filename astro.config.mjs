@@ -3,7 +3,10 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 // Sitio de ejemplo: sin sitemap ni integraciones SEO a propósito (noindex).
+// Se publica en GitHub Pages como sitio de proyecto, por eso la ruta base.
 export default defineConfig({
+  site: 'https://sagudelo01.github.io',
+  base: '/muestra-tienda-musica',
   build: {
     // El CSS es pequeño: incrustarlo evita una petición que bloquea el primer pintado.
     inlineStylesheets: 'always',

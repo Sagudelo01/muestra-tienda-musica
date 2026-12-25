@@ -11,6 +11,8 @@ Todas se sirven en AVIF y WebP generados por Astro a partir de los originales re
 
 La atribución también aparece en el pie de la página (`src/creditos.ts` es la fuente única).
 
+`public/og.jpg` (vista previa para compartir) combina la primera fotografía, oscurecida y recortada, con el logotipo y textos del ejemplo; mantiene la misma licencia CC BY 2.0 y atribución.
+
 ## Ilustraciones del catálogo
 
 Los planos de instrumentos (`src/lib/ilustraciones.ts`) son dibujos originales hechos en SVG para este ejemplo. No se basan en fotos ni en diseños de terceros.
