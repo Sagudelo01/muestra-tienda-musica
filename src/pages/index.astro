@@ -17,16 +17,16 @@ import Footer from '../components/Footer.astro';
     <Asistente />
   </main>
   <Footer />
+
+  <script>
+    import { initMotion } from '../scripts/motion';
+    import { initSoundToggle } from '../scripts/sound';
+    import { initCatalogo } from '../scripts/catalogo';
+    import { initAsistente } from '../scripts/asistente';
+  
+    initSoundToggle();
+    initMotion();
+    initCatalogo();
+    initAsistente();
+  </script>
 </Base>
-
-<script>
-  import { initMotion } from '../scripts/motion';
-  import { initSoundToggle } from '../scripts/sound';
-  import { initCatalogo } from '../scripts/catalogo';
-  import { initAsistente } from '../scripts/asistente';
-
-  initSoundToggle();
-  initMotion();
-  initCatalogo();
-  initAsistente();
-</script>
