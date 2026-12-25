@@ -11,6 +11,10 @@ Todas se sirven en AVIF y WebP generados por Astro a partir de los originales re
 
 La atribución también aparece en el pie de la página (`src/creditos.ts` es la fuente única).
 
+## Ilustraciones del catálogo
+
+Los planos de instrumentos (`src/lib/ilustraciones.ts`) son dibujos originales hechos en SVG para este ejemplo. No se basan en fotos ni en diseños de terceros.
+
 ## Tipografías
 
 - **Instrument Serif**, de Rodrigo Fuenzalida y Jordan Egstad. SIL Open Font License 1.1. Paquete `@fontsource/instrument-serif`.

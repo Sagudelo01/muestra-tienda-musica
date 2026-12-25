@@ -26,6 +26,13 @@
     text-size-adjust: 100%;
   }
 
+  body {
+    margin: 0;
+    font: inherit;
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+
   html {
     background: var(--color-ink);
     color: var(--color-bone);

@@ -1,0 +1,139 @@
+---
+import { PREGUNTAS } from '../data/asistente';
+---
+
+<section id="asistente" class="relative isolate scroll-mt-16 overflow-clip border-t border-white/8 bg-coal py-24 sm:py-32" aria-labelledby="asistente-titulo">
+  <div class="pointer-events-none absolute -top-40 -left-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(233_165_78/0.16),transparent_65%)]" aria-hidden="true"></div>
+  <div class="grain absolute inset-0 -z-10 opacity-[0.12]" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-[1600px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
+    <div class="lg:col-span-5">
+      <p data-reveal class="mb-5 flex items-center gap-3 text-[0.78rem] font-medium tracking-[0.22em] text-amber uppercase">
+        <span class="h-px w-10 bg-amber/70" aria-hidden="true"></span>Asistente
+      </p>
+      <h2 id="asistente-titulo" data-reveal class="font-display text-[clamp(2.6rem,5.6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-balance">
+        ¿Cuál es mi primer <em class="text-amber">instrumento</em>?
+      </h2>
+      <p data-reveal class="mt-6 max-w-md text-lg leading-relaxed text-bone/70">
+        Responde tres preguntas y te sugerimos por dónde empezar, con opciones del catálogo que caben en tu presupuesto.
+      </p>
+      <ol data-reveal class="mt-10 hidden space-y-3 lg:block" aria-hidden="true">
+        {
+          PREGUNTAS.map((q, i) => (
+            <li data-indice={i} class="paso-indice flex items-center gap-4 text-bone/45 transition-colors duration-500">
+              <span class="grid size-9 place-items-center rounded-full border border-current text-sm">{i + 1}</span>
+              <span>{q.corto}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="lg:col-span-7 xl:col-span-6 xl:col-start-7">
+      <div data-asistente class="relative min-h-[31rem] rounded-[1.75rem] border border-white/10 bg-ink p-5 shadow-[0_40px_100px_-50px_rgb(0_0_0/0.9)] sm:p-9">
+        {
+          PREGUNTAS.map((q, i) => (
+            <div role="group" aria-labelledby={`pregunta-${i}`} data-paso={i} hidden={i > 0} class="paso">
+              <div class="flex items-center justify-between gap-4">
+                <p class="text-[0.72rem] font-medium tracking-[0.2em] text-amber uppercase">
+                  Pregunta {i + 1} de {PREGUNTAS.length}
+                </p>
+                <div class="flex gap-1.5" aria-hidden="true">
+                  {PREGUNTAS.map((_, j) => (
+                    <span class:list={['h-1 w-8 rounded-full', j <= i ? 'bg-amber' : 'bg-white/12']} />
+                  ))}
+                </div>
+              </div>
+              <h3 id={`pregunta-${i}`} data-titulo tabindex="-1" class="mt-6 font-display text-[clamp(1.9rem,3.6vw,2.7rem)] leading-[1.05] outline-none">
+                {q.titulo}
+              </h3>
+              <div class="mt-7 grid gap-2.5">
+                {q.opciones.map((o, k) => (
+                  <button type="button" data-opcion={o.id} aria-pressed="false" class="opcion">
+                    <span class="opcion-letra" aria-hidden="true">{String.fromCharCode(65 + k)}</span>
+                    <span class="flex-1 text-left">{o.texto}</span>
+                    <svg viewBox="0 0 24 24" class="size-4 shrink-0 opacity-0 transition-opacity" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                ))}
+              </div>
+              {i > 0 && (
+                <button type="button" data-atras class="mt-6 inline-flex items-center gap-2 text-sm text-bone/60 hover:text-bone">
+                  <svg viewBox="0 0 24 24" class="size-4" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  Pregunta anterior
+                </button>
+              )}
+            </div>
+          ))
+        }
+
+        <div data-resultado hidden tabindex="-1" class="outline-none" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    min-height: 3.6rem;
+    padding: 0.7rem 1rem 0.7rem 0.75rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 12%, transparent);
+    background: color-mix(in oklab, var(--color-bone) 2%, transparent);
+    font-size: 1rem;
+    line-height: 1.3;
+    color: color-mix(in oklab, var(--color-bone) 88%, transparent);
+    transition: border-color 0.3s, background-color 0.3s, translate 0.4s var(--ease-expo);
+  }
+  .opcion:hover {
+    border-color: color-mix(in oklab, var(--color-amber) 60%, transparent);
+    background: color-mix(in oklab, var(--color-amber) 6%, transparent);
+    translate: 4px 0;
+  }
+  .opcion:hover svg,
+  .opcion[aria-pressed='true'] svg {
+    opacity: 1;
+  }
+  .opcion[aria-pressed='true'] {
+    border-color: var(--color-amber);
+    background: color-mix(in oklab, var(--color-amber) 12%, transparent);
+  }
+  .opcion-letra {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6rem;
+    border: 1px solid color-mix(in oklab, var(--color-bone) 18%, transparent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-amber);
+  }
+  .opcion[aria-pressed='true'] .opcion-letra {
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+  .paso-indice.is-activo {
+    color: var(--color-bone);
+  }
+  .paso-indice.is-hecho {
+    color: var(--color-amber);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .paso.is-entrando,
+    [data-resultado].is-entrando {
+      animation: paso-entra 0.6s var(--ease-expo);
+    }
+  }
+  @keyframes paso-entra {
+    from {
+      opacity: 0;
+      translate: 24px 0;
+    }
+  }
+</style>

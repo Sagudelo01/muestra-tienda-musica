@@ -8,6 +8,19 @@ const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = docu
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
   Array.from(root.querySelectorAll<T>(sel));
 
+// Instancia activa de Lenis (null con movimiento reducido): otros módulos la usan para bloquear o desplazar.
+let active: Lenis | null = null;
+
+export function lockScroll(lock: boolean): void {
+  if (lock) active?.stop();
+  else active?.start();
+}
+
+export function scrollToTarget(target: HTMLElement): void {
+  if (active) active.scrollTo(target, { offset: -72 });
+  else target.scrollIntoView({ block: 'start' });
+}
+
 function initSmoothScroll(): { lenis: Lenis; destroy: () => void } {
   // En pantallas táctiles Lenis deja el scroll nativo (syncTouch desactivado): más fluido en gama media.
   const lenis = new Lenis({ anchors: { offset: -72 }, lerp: 0.1, autoRaf: false });
@@ -74,12 +87,13 @@ function marquees(): void {
 }
 
 function reveals(): void {
+  // Solo desplazamiento, sin opacidad: el contenido se lee completo aunque nunca se haga scroll.
   const items = $$('[data-reveal]');
-  gsap.set(items, { opacity: 0, y: 40 });
+  gsap.set(items, { y: 44 });
   ScrollTrigger.batch(items, {
-    start: 'top 88%',
+    start: 'top 90%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
+    onEnter: (batch) => gsap.to(batch, { y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08 }),
   });
 }
 
@@ -92,7 +106,7 @@ function headerState(): void {
   });
 }
 
-function mobileMenu(getLenis: () => Lenis | null): void {
+function mobileMenu(): void {
   const btn = $<HTMLButtonElement>('[data-menu-toggle]');
   const menu = $('[data-menu]');
   if (!btn || !menu) return;
@@ -101,8 +115,7 @@ function mobileMenu(getLenis: () => Lenis | null): void {
     btn.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
-    if (open) getLenis()?.stop();
-    else getLenis()?.start();
+    lockScroll(open);
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   $$('[data-menu-link]', menu).forEach((a) => a.addEventListener('click', () => set(false)));
@@ -116,7 +129,6 @@ function mobileMenu(getLenis: () => Lenis | null): void {
 
 export function initMotion(): void {
   const mm = gsap.matchMedia();
-  let lenis: Lenis | null = null;
 
   headerState();
 
@@ -130,7 +142,7 @@ export function initMotion(): void {
       // Movimiento reducido: sin parallax ni scroll suavizado (la entrada CSS ya se desactiva sola).
       if (!motion) return;
       const smooth = initSmoothScroll();
-      lenis = smooth.lenis;
+      active = smooth.lenis;
       heroDepth();
       marquees();
       reveals();
@@ -138,10 +150,10 @@ export function initMotion(): void {
       return () => {
         offPointer?.();
         smooth.destroy();
-        lenis = null;
+        active = null;
       };
     },
   );
 
-  mobileMenu(() => lenis);
+  mobileMenu();
 }

@@ -1,0 +1,101 @@
+---
+import { ilustracion, type TipoIlustracion } from '../../lib/ilustraciones';
+
+interface Props {
+  tipo: TipoIlustracion;
+  variante?: string;
+  class?: string;
+  titulo?: string;
+}
+
+const { tipo, variante, class: className = '', titulo } = Astro.props;
+const svg = ilustracion(tipo, variante);
+---
+
+<svg
+  class:list={['ilus', className]}
+  viewBox="0 0 400 500"
+  role={titulo ? 'img' : undefined}
+  aria-label={titulo}
+  aria-hidden={titulo ? undefined : 'true'}
+  focusable="false"
+  set:html={svg}
+/>
+
+<style is:global>
+  .ilus {
+    --ilus-trazo: color-mix(in oklab, var(--color-bone) 78%, transparent);
+    --ilus-fondo: var(--color-coal);
+    overflow: visible;
+    fill: none;
+    stroke: var(--ilus-trazo);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ilus .cuerpo,
+  .ilus .cuerpo-g path {
+    fill: color-mix(in oklab, var(--color-bone) 4%, var(--ilus-fondo));
+    stroke-width: 1.8;
+  }
+  .ilus .relleno,
+  .ilus .diapason,
+  .ilus .boca,
+  .ilus .teclas,
+  .ilus .platillo,
+  .ilus .parche {
+    fill: var(--ilus-fondo);
+  }
+  .ilus .boca {
+    fill: color-mix(in oklab, black 55%, var(--ilus-fondo));
+  }
+  .ilus .platillo {
+    fill: color-mix(in oklab, var(--color-amber) 10%, var(--ilus-fondo));
+    stroke: color-mix(in oklab, var(--color-amber) 70%, transparent);
+  }
+  .ilus .suave {
+    stroke-opacity: 0.45;
+  }
+  .ilus .acc {
+    stroke: var(--color-amber);
+  }
+  .ilus .fino {
+    stroke-width: 0.9;
+  }
+  .ilus .punto {
+    fill: var(--ilus-trazo);
+    stroke: none;
+  }
+  .ilus .acc-fill {
+    fill: var(--color-amber);
+    stroke: none;
+  }
+  .ilus .negras rect {
+    fill: var(--ilus-trazo);
+    stroke: none;
+  }
+  .ilus .perilla circle {
+    fill: var(--ilus-fondo);
+  }
+  .ilus .cuerdas {
+    stroke-width: 0.7;
+    stroke-opacity: 0.85;
+  }
+  .ilus .tubo-out path {
+    stroke: var(--ilus-trazo);
+  }
+  .ilus .tubo-in path {
+    stroke: color-mix(in oklab, var(--color-bone) 4%, var(--ilus-fondo));
+  }
+  .ilus .cota path {
+    stroke: color-mix(in oklab, var(--color-amber) 70%, transparent);
+    stroke-width: 0.9;
+  }
+  .ilus .cota text {
+    fill: var(--color-amber);
+    stroke: none;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+</style>
